@@ -84,6 +84,7 @@ check_warns "3.x/beta six-argument constructors compile and give the formula" "c
 check_warns "3.x/beta six-argument constructors compile and give the example"  "(..., 3.25, 600, 1.667) -> (..., 3.25, 360)" "-DLEGACY_RATIO_CONSTRUCTOR" 2
 check "drive_ratio_set() was removed and the error says to call drive_rpm_set()"  fail "drive_rpm_set"  "-DLEGACY_RATIO_SET"
 check "drive_ratio_get() was removed and the error says to call drive_rpm_get()"  fail "drive_rpm_get"  "-DLEGACY_RATIO_GET"
+check "length swing slew was removed and the error says to use degrees"           fail "swing slew is in degrees now"  "-DOLD_SWING_SLEW_LENGTH"
 
 [ $fail -eq 0 ] && echo "upgrade compile matrix: all as documented"
 exit $fail

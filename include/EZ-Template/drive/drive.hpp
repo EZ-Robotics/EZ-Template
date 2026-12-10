@@ -241,6 +241,22 @@ public:
   void slew_swing_constants_backward_set(double distance, int min_speed);
 
   /**
+   * Removed in 4.0, swing slew takes an angle now. Calling these with a length is a compile error that says what to write instead.
+   */
+  template <bool Called = true>
+  void slew_swing_constants_set(ez::QLength, int) {
+    static_assert(!Called, "swing slew is in degrees now, like slew_swing_constants_set(5_deg, 70)");
+  }
+  template <bool Called = true>
+  void slew_swing_constants_forward_set(ez::QLength, int) {
+    static_assert(!Called, "swing slew is in degrees now, like slew_swing_constants_forward_set(5_deg, 70)");
+  }
+  template <bool Called = true>
+  void slew_swing_constants_backward_set(ez::QLength, int) {
+    static_assert(!Called, "swing slew is in degrees now, like slew_swing_constants_backward_set(5_deg, 70)");
+  }
+
+  /**
    * Sets constants for slew for turns.
    *
    * Slew ramps up the speed of the robot from min_speed to full speed (127) over the set angle.  A movement with a lower max speed is capped at that speed,

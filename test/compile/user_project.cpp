@@ -44,6 +44,10 @@ void user_autons() {
   double ratio = chassis.drive_ratio_get();
   (void)ratio;
 #endif
+#ifdef OLD_SWING_SLEW_LENGTH
+  // The line in every 3.2.x example autons.cpp. Swing slew is degrees only in 4.0: it must stop compiling and say to use degrees.
+  chassis.slew_swing_constants_set(3_in, 80);
+#endif
   chassis.odom_xyt_set(0_in, 0_in, 0_deg);
   chassis.pid_drive_set(24_in, 110);
   chassis.pid_wait_until(6_in);
