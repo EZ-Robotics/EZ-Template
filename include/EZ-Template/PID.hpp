@@ -15,6 +15,18 @@ file, You can obtain one at http://mozilla.org/MPL/2.0/.
 #include "api.h"
 
 namespace ez {
+namespace detail {
+// A std::atomic<int> that can be copied, so ez::PID can be copied too. Copying reads the other value and stores it.
+struct CopyableAtomicInteger : std::atomic<int> {
+  using std::atomic<int>::atomic;
+  CopyableAtomicInteger(const CopyableAtomicInteger& other) : std::atomic<int>(other.load()) {}
+  CopyableAtomicInteger& operator=(const CopyableAtomicInteger& other) {
+    store(other.load());
+    return *this;
+  }
+};
+}  // namespace detail
+
 class PID {
 public:
   /**
@@ -780,7 +792,7 @@ private:
   // speed_window is written by the team's task and read by the auto task.
   double speed = 0.0;
   std::deque<std::pair<std::uint32_t, double>> speed_readings;
-  std::atomic<int> speed_window{30};
+  detail::CopyableAtomicInteger speed_window{30};
   static constexpr int SPEED_STALL_GAP = 200;
   double velocity_zero_secondary = 0.075;
   int i = 0, j = 0, k = 0, l = 0, m = 0;
