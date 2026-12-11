@@ -705,9 +705,9 @@ void Drive::pid_wait_quick_chain() {
 
       // Figure out what angle to use.
       // this will either by the angle between second to last point and last point,
-      // or it'll be the boomerang end angle
+      // or it'll be the boomerang end angle, turned around when going rev so the target moves the way the robot travels
       double angle = util::absolute_angle_to_point(odom_target_start, odom_second_to_last);
-      if (odom_target_start.theta != ANGLE_NOT_SET) angle = odom_target_start.theta;
+      if (odom_target_start.theta != ANGLE_NOT_SET) angle = odom_target_start.theta + (current_drive_direction == REV ? 180.0 : 0.0);
 
       // Create new point
       pose target = util::vector_off_point(used_motion_chain_scale, {odom_target_start.x, odom_target_start.y, angle});
