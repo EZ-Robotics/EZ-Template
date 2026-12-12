@@ -34,9 +34,9 @@ You can add another layer to this where it'll also check for a larger area.  No
 But when the robot enters the smaller exit zone, the big timer will not continue.  If the big timer was not reset to 0 and we overshot target, big timer would be starting from a very high number and we would exit before correctly confirming the robot has settled.  This can be seen here.     
 ![](images/big_timeout_reset_small_timeout.gif) 
 
-There are two more exit timers that you can add that are intended to be **failsafes** for when the previous two don't trigger.  One timer will start to increase when the velocity of the robot is 0, so if the robot is still for too long it'll exit.  This timer waits until the robot has started moving, so a robot that hasn't gotten going yet won't exit too early.  If the robot never moves, the timer starts counting after 1 second.  Another timer will start once the robot sees it's pulling on the motors too hard (ie, you're fighting your opponent for a mobile goal), and if it's doing this for too long it'll exit.  
+There are two more exit timers that you can add that are intended to be **failsafes** for when the previous two don't trigger.  One timer will start to increase when the robot is under the **stop speed** (see below), so if the robot is stopped for too long it'll exit.  This timer waits until the robot has moved faster than the stop speed, so a robot that hasn't gotten going yet won't exit too early.  If the robot never goes faster than the stop speed, the timer starts counting after 1 second.  Another timer will start once the robot sees it's pulling on the motors too hard (ie, you're fighting your opponent for a mobile goal), and if it's doing this for too long it'll exit.  
 
-The small and big timers also look at how fast the robot is moving.  They only count time while the robot is under the **stop speed**, and they pause (they do not start over) while it is above it.  The velocity timer does not use the stop speed, it counts while the robot is under 5 inches per second (5 degrees per second for turns, swings and odom heading).  If either failsafe ends the wait while the error is still outside `big_error`, `interfered` is set.  If it ends the wait inside `big_error`, it counts as a normal finish.
+The small and big timers also look at how fast the robot is moving.  They only count time while the robot is under the **stop speed**, and they pause (they do not start over) while it is above it.  The velocity timer uses the same stop speed.  If either failsafe ends the wait while the error is still outside `big_error`, `interfered` is set.  If it ends the wait inside `big_error`, it counts as a normal finish.
 
 `pid_wait()` will be your safest way to exit, but with that, it's also going to be the slowest way to exit.  
 
@@ -56,7 +56,9 @@ chassis.pid_wait();
 
 
 ## Stop speed
-The stop speed is how slow the robot has to be moving to count as stopped for the small and big timers.  It is a real speed, measured over the last 100 ms, not the 0 to 127 motor speed.  The default is 1.5 inches per second for drives and odom position, and 4 degrees per second for turns, swings and odom heading.  A higher number lets motions exit sooner with the robot still moving a little, a lower number waits for the robot to be stiller.  A speed of 0 or less is refused with a printed warning.
+The stop speed is how slow the robot has to be moving to count as stopped for the small, big and velocity timers.  It is a real speed, measured over the last 30 ms, not the 0 to 127 motor speed.  You can change how long it is measured over with `pid_exit_speed_window_set()`.  The default is 8 inches per second for drives and odom position, and 13 degrees per second for turns, swings and odom heading.  A higher number lets motions exit sooner with the robot still moving a little, a lower number waits for the robot to be stiller.  A speed of 0 or less is refused with a printed warning.
+
+If you drive slower than 8 inches per second in an auton and the motion ends too soon, lower the drive stop speed until it is under your drive speed, like `chassis.pid_distance_exit_stop_speed_set(4_in / 1_s);`.
 
 ```cpp
 void initialize() {
@@ -161,7 +163,7 @@ double distance_traveled = chassis.drive_sensor_left() - first_value;
 }
 ```
 
-EZ-Template does a little more than just this though.  What if the robot never reaches 6 inches?  All of the normal exit conditions still run underneath `pid_wait_until()`.  So if the robot has 0 velocity for long enough, your robot will not be stuck there.  
+EZ-Template does a little more than just this though.  What if the robot never reaches 6 inches?  All of the normal exit conditions still run underneath `pid_wait_until()`.  So if the robot is stopped for long enough, your robot will not be stuck there.  
 
 The intended use case for this is if you want to do stuff during drive motions.  Now you can decide exactly when you want to, and after you've traveled 6 inches you can have your intake start spinning!  
 
