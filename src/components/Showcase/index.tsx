@@ -3,6 +3,7 @@ import Link from '@docusaurus/Link';
 import Heading from '@theme/Heading';
 import data from '@site/src/data/showcase.json';
 import RunCard, {type Run} from './RunCard';
+import Player from './Player';
 import styles from './styles.module.css';
 
 // Sections with more runs than this start collapsed.
@@ -29,6 +30,8 @@ const SECTIONS: Section[] = [
 
 function ShowcaseSection({section}: {section: Section}): JSX.Element {
   const [expanded, setExpanded] = useState(false);
+  // Which run is open in the player, or null when it's closed.
+  const [playing, setPlaying] = useState<number | null>(null);
   const collapsible = section.runs.length > COLLAPSED_COUNT;
   // Hidden runs aren't rendered at all, so their thumbnails don't load until asked for.
   const shown = collapsible && !expanded ? section.runs.slice(0, COLLAPSED_COUNT) : section.runs;
@@ -42,7 +45,7 @@ function ShowcaseSection({section}: {section: Section}): JSX.Element {
       </Heading>
       <div className={styles.grid} id={gridId}>
         {shown.map((run, index) => (
-          <RunCard key={`${run.video}-${index}`} run={run} big={index === 0} />
+          <RunCard key={`${run.video}-${index}`} run={run} big={index === 0} onPlay={() => setPlaying(index)} />
         ))}
       </div>
       {collapsible && (
@@ -54,6 +57,9 @@ function ShowcaseSection({section}: {section: Section}): JSX.Element {
           onClick={() => setExpanded(!expanded)}>
           {expanded ? 'Show fewer' : `Show all ${section.runs.length} runs`}
         </button>
+      )}
+      {playing !== null && (
+        <Player runs={section.runs} index={playing} onChange={setPlaying} onClose={() => setPlaying(null)} />
       )}
     </section>
   );

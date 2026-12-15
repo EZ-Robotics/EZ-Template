@@ -205,18 +205,49 @@
   outline-offset: 2px;
 }
 
-/* The large player. As wide as fits, but short enough that the whole video shows on a wide, short window. */
+/* The large player. As wide as fits, but short enough that the whole video shows on a wide, short window.
+   The 120px is the two arrow buttons beside the video. */
 .dialog {
-  width: min(1100px, 92vw, calc((100vh - 120px) * 16 / 9));
+  width: min(1220px, 96vw, calc((100vh - 140px) * 16 / 9 + 120px));
   max-width: none;
   padding: 0;
   overflow: visible;
   border: none;
   background: transparent;
+  color: #fff;
 }
 
 .dialog::backdrop {
-  background: rgba(0, 0, 0, 0.85);
+  background: rgba(0, 0, 0, 0.94);
+}
+
+.playerBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 60px 10px;
+}
+
+.playerTitle {
+  font-size: 0.95rem;
+}
+
+.playerTitle strong {
+  font-family: var(--ez-font-display);
+  font-size: 1.15rem;
+}
+
+.playerCount {
+  margin-left: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  gap: 12px;
 }
 
 .player {
@@ -228,10 +259,25 @@
   background: #000;
 }
 
+.step {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.step:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
 .close {
-  position: absolute;
-  bottom: calc(100% + 8px);
-  right: 0;
   padding: 4px 12px;
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 4px;
@@ -242,7 +288,41 @@
   font-weight: 600;
 }
 
+.step:not(:disabled):hover,
 .close:hover {
   border-color: var(--ifm-color-primary);
   color: var(--ifm-color-primary);
+}
+
+.step:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* No room beside the video on a phone, so the arrows go underneath it. */
+@media (max-width: 700px) {
+  .playerBar {
+    margin: 0 0 10px;
+  }
+
+  .stage {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'video video'
+      'previous next';
+  }
+
+  .player {
+    grid-area: video;
+  }
+
+  .previous {
+    grid-area: previous;
+    justify-self: start;
+  }
+
+  .next {
+    grid-area: next;
+    justify-self: end;
+  }
 }
