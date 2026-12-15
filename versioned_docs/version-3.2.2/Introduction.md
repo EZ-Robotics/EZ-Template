@@ -59,7 +59,7 @@ Team 343X's autonomous run at VEX Worlds, built with EZ-Template. See how a run 
 
 </div>
 
-[More runs from the community](/community/category/showcase#hall-of-fame)
+[More runs from the community](./showcase.mdx#hall-of-fame)
 
 ## Features
 

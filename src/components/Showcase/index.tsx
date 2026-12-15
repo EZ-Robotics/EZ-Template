@@ -70,6 +70,7 @@ function ShowcaseSection({section}: {section: Section}): JSX.Element {
 export default function Showcase(): JSX.Element {
   return (
     <div className={styles.showcase}>
+      <p>Cool autons teams have made with EZ-Template.</p>
       <nav className={styles.jumps} aria-label="Showcase sections">
         {SECTIONS.map((section) => (
           <Link key={section.id} className={styles.jump} to={`#${section.id}`}>

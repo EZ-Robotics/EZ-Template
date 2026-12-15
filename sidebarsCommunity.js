@@ -15,8 +15,6 @@
 const sidebars = {
   docs: [
     'support',
-
-    'showcase',
   ],
 };
 export default sidebars;

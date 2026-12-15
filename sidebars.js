@@ -15,6 +15,7 @@
 const sidebars = {
   docs: [
     'Introduction',
+    'showcase',
     {
       type: 'category',
       label: 'Tutorials',

@@ -4,8 +4,9 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 // The Showcase used to be one page per season. Those old URLs land here and
 // go to the matching section of the single Showcase page.
-export default function LegacyRedirect({section}: {section: string}): JSX.Element {
-  const target = `${useBaseUrl('/community/category/showcase')}#${section}`;
+export default function LegacyRedirect({section}: {section?: string}): JSX.Element {
+  const base = useBaseUrl('/showcase');
+  const target = section ? `${base}#${section}` : base;
 
   // A full page load, so the browser itself scrolls to the section.
   useEffect(() => {
