@@ -1,0 +1,334 @@
+/* Showcase page. Colours and fonts come from the site tokens in src/css/custom.css. */
+
+.jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.jump {
+  padding: 5px 14px;
+  border: 1px solid var(--ez-line);
+  border-radius: 999px;
+  color: var(--ez-ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+.jump:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+}
+
+.section {
+  /* The big card's size rule below depends on the section's width, not the window's. */
+  container-type: inline-size;
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin-top: 2.5rem;
+  font-family: var(--ez-font-display);
+}
+
+.years {
+  color: var(--ez-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.grid,
+.evenGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+/* auto-fit drops the empty columns, so a short row of equal cards stretches across the page. */
+.evenGrid {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.cell {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-width: 0;
+}
+
+/* The first run in a section is the favorite. */
+.big {
+  grid-column: span 2;
+  grid-row: span 2;
+  /* Fill the 2x2 area exactly. 16:9 alone comes up a few pixels short because of the gap,
+     and stretching only one axis lets the ratio push the other one past the grid. */
+  align-self: stretch;
+  justify-self: stretch;
+}
+
+/* Too narrow for two columns: spanning 2 would add a column and scroll the page sideways. */
+@container (max-width: 413px) {
+  .big {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+
+.card {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--ez-line);
+  border-radius: 8px;
+  background: #000;
+}
+
+.card {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: border-color 0.15s;
+}
+
+.card:hover {
+  border-color: var(--ifm-color-primary);
+}
+
+.card:focus-visible,
+.close:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* hqdefault is 4:3 with black bars, and cover crops the bars off in a 16:9 box. */
+.thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+}
+
+.badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--ifm-color-primary);
+  /* The page background contrasts with the pink in both light and dark mode. */
+  color: var(--ifm-background-color);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  transform: translate(-50%, -50%);
+  transition: background 0.15s;
+}
+
+.big .play {
+  width: 64px;
+  height: 64px;
+}
+
+.card:hover .play {
+  background: var(--ifm-color-primary);
+}
+
+.caption {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 9px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.team {
+  font-family: var(--ez-font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.big .team {
+  font-size: 1.5rem;
+}
+
+.season {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.78rem;
+}
+
+.toggle {
+  margin-top: 14px;
+  padding: 7px 16px;
+  border: 1px solid var(--ez-line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ez-ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.toggle:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* The large player. As wide as fits, but short enough that the whole video shows on a wide, short window.
+   The 120px is the two arrow buttons beside the video. */
+.dialog {
+  width: min(1220px, 96vw, calc((100vh - 140px) * 16 / 9 + 120px));
+  max-width: none;
+  padding: 0;
+  overflow: visible;
+  border: none;
+  background: transparent;
+  color: #fff;
+}
+
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.94);
+}
+
+.playerBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 60px 10px;
+}
+
+.playerTitle {
+  font-size: 0.95rem;
+}
+
+.playerTitle strong {
+  font-family: var(--ez-font-display);
+  font-size: 1.15rem;
+}
+
+.playerCount {
+  margin-left: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  gap: 12px;
+}
+
+.player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: none;
+  border-radius: 8px;
+  background: #000;
+}
+
+.step {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.step:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.close {
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.step:not(:disabled):hover,
+.close:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+}
+
+.step:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* No room beside the video on a phone, so the arrows go underneath it. */
+@media (max-width: 700px) {
+  .playerBar {
+    margin: 0 0 10px;
+  }
+
+  .stage {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'video video'
+      'previous next';
+  }
+
+  .player {
+    grid-area: video;
+  }
+
+  .previous {
+    grid-area: previous;
+    justify-self: start;
+  }
+
+  .next {
+    grid-area: next;
+    justify-self: end;
+  }
+}
