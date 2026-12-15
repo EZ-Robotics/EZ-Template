@@ -14,6 +14,8 @@ interface Section {
   readonly name: string;
   readonly years?: string;
   readonly runs: readonly Run[];
+  // Every card the same size, with no big first card.
+  readonly even?: boolean;
 }
 
 // "High Stakes" becomes "high-stakes". Old Showcase URLs redirect to these ids.
@@ -22,7 +24,7 @@ function sectionId(name: string): string {
 }
 
 const SECTIONS: Section[] = [
-  {id: 'hall-of-fame', name: 'Hall of Fame', runs: data.hallOfFame},
+  {id: 'hall-of-fame', name: 'Hall of Fame', runs: data.hallOfFame, even: true},
   ...data.seasons
     .filter((season) => season.runs.length > 0)
     .map((season) => ({id: sectionId(season.name), name: season.name, years: season.years, runs: season.runs})),
@@ -43,9 +45,9 @@ function ShowcaseSection({section}: {section: Section}): JSX.Element {
         {section.name}
         {section.years && <span className={styles.years}>{section.years}</span>}
       </Heading>
-      <div className={styles.grid} id={gridId}>
+      <div className={section.even ? styles.evenGrid : styles.grid} id={gridId}>
         {shown.map((run, index) => (
-          <RunCard key={`${run.video}-${index}`} run={run} big={index === 0} onPlay={() => setPlaying(index)} />
+          <RunCard key={`${run.video}-${index}`} run={run} big={!section.even && index === 0} onPlay={() => setPlaying(index)} />
         ))}
       </div>
       {collapsible && (

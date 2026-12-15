@@ -42,10 +42,16 @@
   font-weight: 500;
 }
 
-.grid {
+.grid,
+.evenGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 14px;
+}
+
+/* auto-fit drops the empty columns, so a short row of equal cards stretches across the page. */
+.evenGrid {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 }
 
 .cell {
