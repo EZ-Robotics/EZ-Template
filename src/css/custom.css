@@ -101,6 +101,8 @@ html[data-theme='dark'] {
 h1,h2,h3,h4 { letter-spacing:-.012em; }
 .theme-doc-version-badge { border-radius:3px; border-color:var(--ez-line); background:transparent;
   color:var(--ez-muted); font-family:var(--ez-font-mono); font-size:.72rem; text-transform:none; }
+/* Showcase is the same in every docs version */
+.docs-doc-id-showcase .theme-doc-version-badge, .docs-doc-id-showcase .theme-doc-version-banner { display:none; }
 .breadcrumbs__item--active .breadcrumbs__link { background:transparent; color:var(--ez-muted); }
 .table-of-contents { border-left:1px solid var(--ez-line); }
 .table-of-contents__link { color:var(--ez-muted); overflow-wrap:anywhere; }
