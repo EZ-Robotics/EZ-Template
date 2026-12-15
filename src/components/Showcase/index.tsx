@@ -1,0 +1,77 @@
+import React, {useState} from 'react';
+import Link from '@docusaurus/Link';
+import Heading from '@theme/Heading';
+import data from '@site/src/data/showcase.json';
+import RunCard, {type Run} from './RunCard';
+import styles from './styles.module.css';
+
+// Sections with more runs than this start collapsed.
+const COLLAPSED_COUNT = 8;
+
+interface Section {
+  readonly id: string;
+  readonly name: string;
+  readonly years?: string;
+  readonly runs: readonly Run[];
+}
+
+// "High Stakes" becomes "high-stakes". Old Showcase URLs redirect to these ids.
+function sectionId(name: string): string {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+}
+
+const SECTIONS: Section[] = [
+  {id: 'hall-of-fame', name: 'Hall of Fame', runs: data.hallOfFame},
+  ...data.seasons
+    .filter((season) => season.runs.length > 0)
+    .map((season) => ({id: sectionId(season.name), name: season.name, years: season.years, runs: season.runs})),
+];
+
+function ShowcaseSection({section}: {section: Section}): JSX.Element {
+  const [expanded, setExpanded] = useState(false);
+  const collapsible = section.runs.length > COLLAPSED_COUNT;
+  // Hidden runs aren't rendered at all, so their thumbnails don't load until asked for.
+  const shown = collapsible && !expanded ? section.runs.slice(0, COLLAPSED_COUNT) : section.runs;
+  const gridId = `${section.id}-runs`;
+
+  return (
+    <section className={styles.section}>
+      <Heading as="h2" id={section.id} className={styles.heading}>
+        {section.name}
+        {section.years && <span className={styles.years}>{section.years}</span>}
+      </Heading>
+      <div className={styles.grid} id={gridId}>
+        {shown.map((run, index) => (
+          <RunCard key={`${run.video}-${index}`} run={run} big={index === 0} />
+        ))}
+      </div>
+      {collapsible && (
+        <button
+          type="button"
+          className={styles.toggle}
+          aria-expanded={expanded}
+          aria-controls={gridId}
+          onClick={() => setExpanded(!expanded)}>
+          {expanded ? 'Show fewer' : `Show all ${section.runs.length} runs`}
+        </button>
+      )}
+    </section>
+  );
+}
+
+export default function Showcase(): JSX.Element {
+  return (
+    <div className={styles.showcase}>
+      <nav className={styles.jumps} aria-label="Showcase sections">
+        {SECTIONS.map((section) => (
+          <Link key={section.id} className={styles.jump} to={`#${section.id}`}>
+            {section.name}
+          </Link>
+        ))}
+      </nav>
+      {SECTIONS.map((section) => (
+        <ShowcaseSection key={section.id} section={section} />
+      ))}
+    </div>
+  );
+}

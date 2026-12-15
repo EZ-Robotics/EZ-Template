@@ -1,0 +1,416 @@
+{
+  "hallOfFame": [
+    {
+      "video": "BM-OUWSl0ls",
+      "team": "343X",
+      "season": "Over Under",
+      "badge": ""
+    },
+    {
+      "video": "48Qy_qmK--I",
+      "team": "38141B",
+      "season": "Tipping Point",
+      "badge": "World champ"
+    },
+    {
+      "video": "AUWkGa8izhM",
+      "team": "38141B",
+      "season": "Tipping Point",
+      "badge": "World champ"
+    },
+    {
+      "video": "Sm_HKixaDcQ",
+      "team": "4082B",
+      "season": "Spin Up",
+      "badge": ""
+    }
+  ],
+  "seasons": [
+    {
+      "name": "High Stakes",
+      "years": "2024-25",
+      "runs": [
+        {
+          "video": "i5a_1uXVUzw",
+          "team": "360X",
+          "badge": ""
+        },
+        {
+          "video": "Fd7M4vsjako",
+          "team": "11211X",
+          "badge": ""
+        },
+        {
+          "video": "vvIFw0MKvaM",
+          "team": "11211X",
+          "badge": ""
+        },
+        {
+          "video": "MeypM0i8TCE",
+          "team": "11211X",
+          "badge": ""
+        },
+        {
+          "video": "7NmRKJGlfBY",
+          "team": "5327C",
+          "badge": ""
+        },
+        {
+          "video": "Ok3G7M8b5Bc",
+          "team": "5327C",
+          "badge": ""
+        },
+        {
+          "video": "s5lt_DuzQ8Q",
+          "team": "5327C",
+          "badge": ""
+        },
+        {
+          "video": "bPKKlWUcpJI",
+          "team": "UCF",
+          "badge": ""
+        },
+        {
+          "video": "1QTs7hGBUsI",
+          "team": "KUDOS",
+          "badge": ""
+        }
+      ]
+    },
+    {
+      "name": "Over Under",
+      "years": "2023-24",
+      "runs": [
+        {
+          "video": "BM-OUWSl0ls",
+          "team": "343X",
+          "badge": ""
+        },
+        {
+          "video": "ervXoRRHfOk",
+          "team": "334U",
+          "badge": "Div champ"
+        },
+        {
+          "video": "mUrnAARX1kA",
+          "team": "334U",
+          "badge": "Div champ"
+        },
+        {
+          "video": "LMVzEruggxI",
+          "team": "80508X",
+          "badge": "Div champ"
+        },
+        {
+          "video": "v5McraWbUKk",
+          "team": "727G",
+          "badge": ""
+        },
+        {
+          "video": "pqMbFo4rKBQ",
+          "team": "727G",
+          "badge": ""
+        },
+        {
+          "video": "30Wp2f6H3vM",
+          "team": "727G",
+          "badge": ""
+        },
+        {
+          "video": "Pzls4_c0scM",
+          "team": "550X",
+          "badge": ""
+        },
+        {
+          "video": "ykXD1GXAOrw",
+          "team": "550X",
+          "badge": ""
+        },
+        {
+          "video": "-LEoruofkNQ",
+          "team": "550X",
+          "badge": ""
+        },
+        {
+          "video": "2ja08OhsWRk",
+          "team": "550X",
+          "badge": ""
+        },
+        {
+          "video": "uS-hK_9hpps",
+          "team": "987X",
+          "badge": ""
+        },
+        {
+          "video": "fyoZbl66jio",
+          "team": "5327C",
+          "badge": ""
+        },
+        {
+          "video": "X3JR7f3mFpY",
+          "team": "5327C",
+          "badge": ""
+        }
+      ]
+    },
+    {
+      "name": "Spin Up",
+      "years": "2022-23",
+      "runs": [
+        {
+          "video": "1yQB4JcRuAw",
+          "team": "7686B",
+          "badge": "World champ"
+        },
+        {
+          "video": "i4gGYW8jo4E",
+          "team": "7686B",
+          "badge": "World champ"
+        },
+        {
+          "video": "FQAVN2eFZAk",
+          "team": "7686B",
+          "badge": "World champ"
+        },
+        {
+          "video": "3LhVMSq-gLU",
+          "team": "7686B",
+          "badge": "World champ"
+        },
+        {
+          "video": "uqlkVD8D4qc",
+          "team": "7686B",
+          "badge": "World champ"
+        },
+        {
+          "video": "Sm_HKixaDcQ",
+          "team": "4082B",
+          "badge": ""
+        },
+        {
+          "video": "gGSMLGprJmc",
+          "team": "4082B",
+          "badge": ""
+        },
+        {
+          "video": "zuAab_cqJVI",
+          "team": "4082B",
+          "badge": ""
+        },
+        {
+          "video": "CA12jXBQ7Qc",
+          "team": "2145Z",
+          "badge": ""
+        },
+        {
+          "video": "7o5F7DTh_uQ",
+          "team": "2145Z",
+          "badge": ""
+        },
+        {
+          "video": "Mt98JTO-F0c",
+          "team": "2145Z",
+          "badge": ""
+        },
+        {
+          "video": "xWdm5e-Tw3o",
+          "team": "334U",
+          "badge": ""
+        },
+        {
+          "video": "BnyjDwx3cOQ",
+          "team": "FOAB",
+          "badge": ""
+        }
+      ]
+    },
+    {
+      "name": "Tipping Point",
+      "years": "2021-22",
+      "runs": [
+        {
+          "video": "48Qy_qmK--I",
+          "team": "38141B",
+          "badge": "World champ"
+        },
+        {
+          "video": "AUWkGa8izhM",
+          "team": "38141B",
+          "badge": "World champ"
+        },
+        {
+          "video": "Z0jPnYM4g0w",
+          "team": "38141B",
+          "badge": "World champ"
+        },
+        {
+          "video": "VuRuLGlXKsY",
+          "team": "38141B",
+          "badge": "World champ"
+        },
+        {
+          "video": "7lbyZlyZrxM",
+          "team": "38141B",
+          "badge": "World champ"
+        },
+        {
+          "video": "ezsYvmgPYpc",
+          "team": "38141B",
+          "badge": "World champ"
+        },
+        {
+          "video": "-iKVvODZ_7M",
+          "team": "EZ x 21S",
+          "badge": ""
+        },
+        {
+          "video": "tYB7et6aiqY",
+          "team": "471X",
+          "badge": ""
+        },
+        {
+          "video": "abxZKTxWg4A",
+          "team": "471X",
+          "badge": ""
+        },
+        {
+          "video": "_dDUSwbiwDs",
+          "team": "6627A",
+          "badge": ""
+        },
+        {
+          "video": "aMjDo37H36s",
+          "team": "EZ",
+          "badge": ""
+        },
+        {
+          "video": "mk8Jy-Bt02A",
+          "team": "EZ",
+          "badge": ""
+        },
+        {
+          "video": "FprJjUABPw4",
+          "team": "EZ",
+          "badge": ""
+        },
+        {
+          "video": "YsscLl03SFM",
+          "team": "EZ",
+          "badge": ""
+        },
+        {
+          "video": "VdM0je7SvSc",
+          "team": "EZ",
+          "badge": ""
+        },
+        {
+          "video": "dE77iaCD7qo",
+          "team": "EZ",
+          "badge": ""
+        },
+        {
+          "video": "8vDDJdTgBL8",
+          "team": "EZ",
+          "badge": ""
+        },
+        {
+          "video": "TEzD2983alo",
+          "team": "EZ",
+          "badge": ""
+        },
+        {
+          "video": "C-iuJJg1fEA",
+          "team": "BCUZ",
+          "badge": ""
+        },
+        {
+          "video": "r2SrME0Xdd0",
+          "team": "1669X",
+          "badge": ""
+        },
+        {
+          "video": "OHwVwRJqkSg",
+          "team": "21S",
+          "badge": ""
+        },
+        {
+          "video": "NdTmYyq8nBg",
+          "team": "21S",
+          "badge": ""
+        },
+        {
+          "video": "Herl5zpZ8Xc",
+          "team": "21S",
+          "badge": ""
+        },
+        {
+          "video": "Uo8AZY3ssRY",
+          "team": "21S",
+          "badge": ""
+        },
+        {
+          "video": "vkcJqUrFou0",
+          "team": "2660X",
+          "badge": ""
+        },
+        {
+          "video": "7Az44AMXhAo",
+          "team": "675D",
+          "badge": ""
+        },
+        {
+          "video": "fnfCAPTVgAY",
+          "team": "2616W",
+          "badge": ""
+        },
+        {
+          "video": "VBAgcZKNazo",
+          "team": "2616W",
+          "badge": ""
+        },
+        {
+          "video": "p1lgbKy1ZBE",
+          "team": "AMOGO x DOGO",
+          "badge": ""
+        },
+        {
+          "video": "wpvR_m3cUFk",
+          "team": "AMOGO x DOGO",
+          "badge": ""
+        }
+      ]
+    },
+    {
+      "name": "Change Up",
+      "years": "2020-21",
+      "runs": [
+        {
+          "video": "NBjzGbJT9CI",
+          "team": "EZ",
+          "badge": ""
+        },
+        {
+          "video": "B7c5HegU7BA",
+          "team": "EZ",
+          "badge": ""
+        },
+        {
+          "video": "Bc-RtcTVzz8",
+          "team": "1721G",
+          "badge": ""
+        }
+      ]
+    },
+    {
+      "name": "Tower Takeover",
+      "years": "2019-20",
+      "runs": [
+        {
+          "video": "zGQroOdVcRQ",
+          "team": "EZ",
+          "badge": ""
+        }
+      ]
+    }
+  ]
+}

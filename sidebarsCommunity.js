@@ -16,27 +16,7 @@ const sidebars = {
   docs: [
     'support',
 
-    {
-      type: 'category',
-      label: 'Showcase',
-      link: {
-        type: 'generated-index',
-      },
-      collapsed: false,
-      collapsible: true,
-      items: [
-
-        'showcase/hall_of_fame',
-        'showcase/highstakes',
-        'showcase/overunder',
-        'showcase/spinup',
-        'showcase/tippingpoint',
-        'showcase/changeup',
-        'showcase/towertakeover',
-
-
-      ],
-    },
+    'showcase',
   ],
 };
 export default sidebars;
