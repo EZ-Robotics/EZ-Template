@@ -72,8 +72,7 @@
   }
 }
 
-.card,
-.player {
+.card {
   display: block;
   width: 100%;
   height: 100%;
@@ -97,7 +96,7 @@
 }
 
 .card:focus-visible,
-.player:focus-visible {
+.close:focus-visible {
   outline: 2px solid var(--ifm-color-primary);
   outline-offset: 2px;
 }
@@ -204,4 +203,46 @@
 .toggle:focus-visible {
   outline: 2px solid var(--ifm-color-primary);
   outline-offset: 2px;
+}
+
+/* The large player. As wide as fits, but short enough that the whole video shows on a wide, short window. */
+.dialog {
+  width: min(1100px, 92vw, calc((100vh - 120px) * 16 / 9));
+  max-width: none;
+  padding: 0;
+  overflow: visible;
+  border: none;
+  background: transparent;
+}
+
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: none;
+  border-radius: 8px;
+  background: #000;
+}
+
+.close {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.close:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
 }

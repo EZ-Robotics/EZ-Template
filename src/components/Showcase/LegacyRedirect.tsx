@@ -20,7 +20,7 @@ export default function LegacyRedirect({section}: {section: string}): JSX.Elemen
         <link rel="canonical" href={target} />
       </Head>
       <p style={{padding: '2rem'}}>
-        The Showcase moved. <a href={target}>Go to the Showcase</a>.
+        This page is now part of the <a href={target}>Showcase</a>.
       </p>
     </>
   );
