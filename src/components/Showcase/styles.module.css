@@ -189,28 +189,6 @@
   font-size: 0.78rem;
 }
 
-.toggle {
-  margin-top: 14px;
-  padding: 7px 16px;
-  border: 1px solid var(--ez-line);
-  border-radius: 4px;
-  background: transparent;
-  color: var(--ez-ink);
-  cursor: pointer;
-  font: inherit;
-  font-weight: 600;
-}
-
-.toggle:hover {
-  border-color: var(--ifm-color-primary);
-  color: var(--ifm-color-primary);
-}
-
-.toggle:focus-visible {
-  outline: 2px solid var(--ifm-color-primary);
-  outline-offset: 2px;
-}
-
 /* The large player. As wide as fits, but short enough that the whole video shows on a wide, short window.
    The 120px is the two arrow buttons beside the video. */
 .dialog {
@@ -244,6 +222,7 @@
   font-size: 1.15rem;
 }
 
+.playerSection,
 .playerCount {
   margin-left: 12px;
   color: rgba(255, 255, 255, 0.6);

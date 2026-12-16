@@ -2,10 +2,18 @@ import React, {useEffect, useRef} from 'react';
 import {type Run, runLabel} from './RunCard';
 import styles from './styles.module.css';
 
-interface Props {
-  readonly runs: readonly Run[];
+// A run, with the section it's shown in and its place in that section.
+export interface PlaylistRun {
+  readonly run: Run;
+  readonly section: string;
   readonly index: number;
-  readonly onChange: (index: number) => void;
+  readonly count: number;
+}
+
+interface Props {
+  readonly runs: readonly PlaylistRun[];
+  readonly position: number;
+  readonly onChange: (position: number) => void;
   readonly onClose: () => void;
 }
 
@@ -18,13 +26,13 @@ function Arrow({direction}: {direction: 'left' | 'right'}): JSX.Element {
   );
 }
 
-// The large player over the page, with buttons to step through the section's runs.
+// The large player over the page, with buttons to step through every run on the page, across sections.
 // A card is too small to watch in, because YouTube's own buttons and title cover most of it.
-export default function Player({runs, index, onChange, onClose}: Props): JSX.Element {
+export default function Player({runs, position, onChange, onClose}: Props): JSX.Element {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const run = runs[index];
-  const hasPrevious = index > 0;
-  const hasNext = index < runs.length - 1;
+  const {run, section, index, count} = runs[position];
+  const hasPrevious = position > 0;
+  const hasNext = position < runs.length - 1;
 
   useEffect(() => {
     dialogRef.current?.showModal();
@@ -32,8 +40,8 @@ export default function Player({runs, index, onChange, onClose}: Props): JSX.Ele
 
   // Arrow keys only reach the page while focus is outside the video. Once the video is clicked, YouTube gets them.
   const onKeyDown = (event: React.KeyboardEvent) => {
-    if (event.key === 'ArrowLeft' && hasPrevious) onChange(index - 1);
-    if (event.key === 'ArrowRight' && hasNext) onChange(index + 1);
+    if (event.key === 'ArrowLeft' && hasPrevious) onChange(position - 1);
+    if (event.key === 'ArrowRight' && hasNext) onChange(position + 1);
   };
 
   return (
@@ -49,8 +57,9 @@ export default function Player({runs, index, onChange, onClose}: Props): JSX.Ele
         <span className={styles.playerTitle}>
           <strong>{run.team}</strong>
           {run.season && ` ${run.season}`}
+          <span className={styles.playerSection}>{section}</span>
           <span className={styles.playerCount}>
-            {index + 1} of {runs.length}
+            {index + 1} of {count}
           </span>
         </span>
         <button type="button" className={styles.close} onClick={() => dialogRef.current?.close()}>
@@ -61,14 +70,14 @@ export default function Player({runs, index, onChange, onClose}: Props): JSX.Ele
         <button
           type="button"
           className={`${styles.step} ${styles.previous}`}
-          onClick={() => onChange(index - 1)}
+          onClick={() => onChange(position - 1)}
           disabled={!hasPrevious}
           aria-label="Previous run">
           <Arrow direction="left" />
         </button>
         <iframe
           // A new key loads the next video fresh, so it starts playing on its own.
-          key={`${run.video}-${index}`}
+          key={position}
           className={styles.player}
           src={`https://www.youtube-nocookie.com/embed/${run.video}?autoplay=1&rel=0`}
           title={`${runLabel(run)} run`}
@@ -78,7 +87,7 @@ export default function Player({runs, index, onChange, onClose}: Props): JSX.Ele
         <button
           type="button"
           className={`${styles.step} ${styles.next}`}
-          onClick={() => onChange(index + 1)}
+          onClick={() => onChange(position + 1)}
           disabled={!hasNext}
           aria-label="Next run">
           <Arrow direction="right" />
