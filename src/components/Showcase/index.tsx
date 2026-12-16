@@ -3,11 +3,8 @@ import Link from '@docusaurus/Link';
 import Heading from '@theme/Heading';
 import data from '@site/src/data/showcase.json';
 import RunCard, {type Run} from './RunCard';
-import Player from './Player';
+import Player, {type PlaylistRun} from './Player';
 import styles from './styles.module.css';
-
-// Sections with more runs than this start collapsed.
-const COLLAPSED_COUNT = 8;
 
 interface Section {
   readonly id: string;
@@ -30,44 +27,32 @@ const SECTIONS: Section[] = [
     .map((season) => ({id: sectionId(season.name), name: season.name, years: season.years, runs: season.runs})),
 ];
 
-function ShowcaseSection({section}: {section: Section}): JSX.Element {
-  const [expanded, setExpanded] = useState(false);
-  // Which run is open in the player, or null when it's closed.
-  const [playing, setPlaying] = useState<number | null>(null);
-  const collapsible = section.runs.length > COLLAPSED_COUNT;
-  // Hidden runs aren't rendered at all, so their thumbnails don't load until asked for.
-  const shown = collapsible && !expanded ? section.runs.slice(0, COLLAPSED_COUNT) : section.runs;
-  const gridId = `${section.id}-runs`;
+// Every run on the page, in page order, so the player can step from one section into the next.
+const PLAYLIST: PlaylistRun[] = SECTIONS.flatMap((section) =>
+  section.runs.map((run, index) => ({run, section: section.name, index, count: section.runs.length})),
+);
 
+function ShowcaseSection({section, onPlay}: {section: Section; onPlay: (index: number) => void}): JSX.Element {
   return (
     <section className={styles.section}>
       <Heading as="h2" id={section.id} className={styles.heading}>
         {section.name}
         {section.years && <span className={styles.years}>{section.years}</span>}
       </Heading>
-      <div className={section.even ? styles.evenGrid : styles.grid} id={gridId}>
-        {shown.map((run, index) => (
-          <RunCard key={`${run.video}-${index}`} run={run} big={!section.even && index === 0} onPlay={() => setPlaying(index)} />
+      <div className={section.even ? styles.evenGrid : styles.grid}>
+        {section.runs.map((run, index) => (
+          <RunCard key={`${run.video}-${index}`} run={run} big={!section.even && index === 0} onPlay={() => onPlay(index)} />
         ))}
       </div>
-      {collapsible && (
-        <button
-          type="button"
-          className={styles.toggle}
-          aria-expanded={expanded}
-          aria-controls={gridId}
-          onClick={() => setExpanded(!expanded)}>
-          {expanded ? 'Show fewer' : `Show all ${section.runs.length} runs`}
-        </button>
-      )}
-      {playing !== null && (
-        <Player runs={section.runs} index={playing} onChange={setPlaying} onClose={() => setPlaying(null)} />
-      )}
     </section>
   );
 }
 
 export default function Showcase(): JSX.Element {
+  // The open run's position in PLAYLIST, or null when the player is closed. A video ID isn't enough,
+  // because the same video can be in both the Hall of Fame and its season.
+  const [playing, setPlaying] = useState<number | null>(null);
+
   return (
     <div className={styles.showcase}>
       <p>Cool autons teams have made with EZ-Template.</p>
@@ -79,8 +64,13 @@ export default function Showcase(): JSX.Element {
         ))}
       </nav>
       {SECTIONS.map((section) => (
-        <ShowcaseSection key={section.id} section={section} />
+        <ShowcaseSection
+          key={section.id}
+          section={section}
+          onPlay={(index) => setPlaying(PLAYLIST.findIndex((entry) => entry.section === section.name && entry.index === index))}
+        />
       ))}
+      {playing !== null && <Player runs={PLAYLIST} position={playing} onChange={setPlaying} onClose={() => setPlaying(null)} />}
     </div>
   );
 }
