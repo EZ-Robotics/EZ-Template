@@ -34,8 +34,10 @@ export default function Player({runs, position, onChange, onClose}: Props): JSX.
   const hasPrevious = position > 0;
   const hasNext = position < runs.length - 1;
 
+  // showModal() would focus Close, and Safari outlines a button focused that way even after a tap. Focus the dialog itself.
   useEffect(() => {
     dialogRef.current?.showModal();
+    dialogRef.current?.focus();
   }, []);
 
   // Arrow keys only reach the page while focus is outside the video. Once the video is clicked, YouTube gets them.
@@ -48,6 +50,7 @@ export default function Player({runs, position, onChange, onClose}: Props): JSX.
     // Closing removes the iframe, which stops the video. A click on the dark area outside the player lands on the dialog itself.
     <dialog
       ref={dialogRef}
+      tabIndex={-1}
       className={styles.dialog}
       aria-label={`${runLabel(run)} run`}
       onClose={onClose}
@@ -79,7 +82,7 @@ export default function Player({runs, position, onChange, onClose}: Props): JSX.
           // A new key loads the next video fresh, so it starts playing on its own.
           key={position}
           className={styles.player}
-          src={`https://www.youtube-nocookie.com/embed/${run.video}?autoplay=1&rel=0`}
+          src={`https://www.youtube-nocookie.com/embed/${run.video}?autoplay=1&rel=0&playsinline=1`}
           title={`${runLabel(run)} run`}
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen
