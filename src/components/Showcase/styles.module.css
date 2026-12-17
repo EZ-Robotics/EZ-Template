@@ -7,7 +7,9 @@
   margin: 1.25rem 0 0.5rem;
 }
 
-.jump {
+/* :hover here keeps the theme's pink link hover off the pills on a phone. The mouse-only block at the end turns them pink. */
+.jump,
+.jump:hover {
   padding: 5px 14px;
   border: 1px solid var(--ez-line);
   border-radius: 999px;
@@ -15,11 +17,6 @@
   font-size: 0.86rem;
   font-weight: 600;
   text-decoration: none !important;
-}
-
-.jump:hover {
-  border-color: var(--ifm-color-primary);
-  color: var(--ifm-color-primary);
 }
 
 .section {
@@ -97,10 +94,6 @@
   transition: border-color 0.15s;
 }
 
-.card:hover {
-  border-color: var(--ifm-color-primary);
-}
-
 .card:focus-visible,
 .close:focus-visible {
   outline: 2px solid var(--ifm-color-primary);
@@ -158,10 +151,6 @@
   height: 64px;
 }
 
-.card:hover .play {
-  background: var(--ifm-color-primary);
-}
-
 .caption {
   position: absolute;
   left: 12px;
@@ -199,6 +188,11 @@
   border: none;
   background: transparent;
   color: #fff;
+}
+
+/* The dialog takes focus when it opens, so a keyboard user starts inside it. Its buttons show their own outlines. */
+.dialog:focus {
+  outline: none;
 }
 
 .dialog::backdrop {
@@ -273,12 +267,6 @@
   font-weight: 600;
 }
 
-.step:not(:disabled):hover,
-.close:hover {
-  border-color: var(--ifm-color-primary);
-  color: var(--ifm-color-primary);
-}
-
 .step:focus-visible {
   outline: 2px solid var(--ifm-color-primary);
   outline-offset: 2px;
@@ -309,5 +297,27 @@
   .next {
     grid-area: next;
     justify-self: end;
+  }
+}
+
+/* A phone applies :hover on tap and keeps it until the next tap elsewhere, so hover styles are for a mouse only. */
+@media (hover: hover) and (pointer: fine) {
+  .jump:hover {
+    border-color: var(--ifm-color-primary);
+    color: var(--ifm-color-primary);
+  }
+
+  .card:hover {
+    border-color: var(--ifm-color-primary);
+  }
+
+  .card:hover .play {
+    background: var(--ifm-color-primary);
+  }
+
+  .step:not(:disabled):hover,
+  .close:hover {
+    border-color: var(--ifm-color-primary);
+    color: var(--ifm-color-primary);
   }
 }
