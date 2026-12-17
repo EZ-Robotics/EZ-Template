@@ -197,7 +197,7 @@ const config = {
           // { to: '/', label: 'EZ-Template', position: 'left' },
           { to: '/category/tutorials', label: 'Tutorials', position: 'left' },
           { to: '/category/docs', label: 'Docs', position: 'left' },
-          { type: 'doc', docId: 'showcase', label: 'Showcase', position: 'left' },
+          { to: '/showcase', label: 'Showcase', position: 'left' },
           { to: '/community/support', label: 'Support', position: 'left' },
           { href: 'https://www.roboticsisez.com/', label: 'robotics is ez', position: 'right' },
           { href: 'https://github.com/EZ-Robotics/EZ-Template', label: 'GitHub', position: 'right' },
