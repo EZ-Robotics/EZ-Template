@@ -61,6 +61,14 @@ jobs:
           entrypoint: bash
           args: -c "make library EXTRA_CXXFLAGS='-Wno-deprecated-enum-enum-conversion -Werror'"
 
+      # PROS's LVGL freezes at boot if this library's globals push its display buffers off a
+      # multiple of 4. Uses the archive the step above built.
+      - name: Display buffers are aligned in a project
+        uses: docker://ghcr.io/lemlib/pros-build:v5.1.0
+        with:
+          entrypoint: bash
+          args: -c "sh tools/check-display-buffers.sh"
+
   host-tests:
     runs-on: ubuntu-latest
     steps:
