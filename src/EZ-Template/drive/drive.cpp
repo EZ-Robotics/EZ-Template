@@ -5,8 +5,10 @@ file, You can obtain one at http://mozilla.org/MPL/2.0/.
 */
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <list>
+#include <random>
 
 #include "EZ-Template/api.hpp"
 #include "EZ-Units/units.hpp"
@@ -472,42 +474,56 @@ std::map<int, double> Drive::drive_imus_scalers_3600_get() {
   return output;
 }
 
+// The IMU loading screen is a grid of squares that covers the whole brain screen
+constexpr int LOADING_SQUARE_SIZE = 20;
+constexpr int LOADING_COLUMNS = 480 / LOADING_SQUARE_SIZE;
+constexpr int LOADING_ROWS = 240 / LOADING_SQUARE_SIZE;
+constexpr int LOADING_SQUARES = LOADING_COLUMNS * LOADING_ROWS;
+
+// The order the squares turn on. It's random, but squares on the left tend to go first.
+static std::array<int, LOADING_SQUARES> loading_order_create() {
+  std::array<int, LOADING_SQUARES> order, turn;
+  std::minstd_rand random;  // Always the same seed, so every boot looks the same
+  for (int i = 0; i < LOADING_SQUARES; i++) {
+    order[i] = i;
+    turn[i] = (i % LOADING_COLUMNS) * 100 + random() % 1700;
+  }
+  std::sort(order.begin(), order.end(), [&](int a, int b) { return turn[a] < turn[b]; });
+  return order;
+}
+
 void Drive::drive_imu_display_loading(int iter) {
   // If the lcd is already initialized, don't run this function
   if (pros::lcd::is_initialized()) return;
 
-  // Border
-  int border = 50;
+  static const std::array<int, LOADING_SQUARES> order = loading_order_create();
 
-  // Create the border
-  pros::screen::set_pen(pros::c::COLOR_WHITE);
-  for (int i = 1; i < 3; i++) {
-    pros::screen::draw_rect(border + i, border + i, 480 - border - i, 240 - border - i);
+  // Pink for the normal 2 seconds, then red for the 1 second failsafe
+  bool is_late = iter >= 2000;
+  int phase_time = is_late ? iter - 2000 : iter;
+  int phase_length = is_late ? 1000 : 2000;
+
+  // Start from a black screen, and start the red over the full pink screen
+  if (iter <= util::DELAY_TIME) {
+    pros::screen::set_pen(0x00000000);  // Black
+    pros::screen::fill_rect(0, 0, 479, 239);
   }
+  if (iter == 2000) loading_squares_filled = 0;
 
-  // While IMU is loading
-  if (iter < 2000) {
-    pros::screen::set_pen(0x00FF6EC7);  // EZ Pink
-    int x1 = (iter * ((480 - (border * 2)) / 2000.0)) + border;
-    pros::screen::fill_rect(loading_bar_last_x, border, x1, 240 - border);
-    loading_bar_last_x = x1;
-  }
-  // Failsafe time
-  else {
-    // loading_bar_last_x is still at the pink phase's fully-filled end
-    // position here; reset it so the red bar animates in from empty
-    // instead of drawing itself fully filled on the first red frame.
-    if (iter == 2000) loading_bar_last_x = border;
+  // The last frame of a phase is one DELAY_TIME before it ends, so aim one frame ahead to finish full
+  int target = std::min(LOADING_SQUARES, LOADING_SQUARES * (phase_time + util::DELAY_TIME) / phase_length);
 
-    pros::screen::set_pen(pros::c::COLOR_RED);
-    int x1 = ((iter - 2000) * ((480 - (border * 2)) / 1000.0)) + border;
-    pros::screen::fill_rect(loading_bar_last_x, border, x1, 240 - border);
-    loading_bar_last_x = x1;
+  // Only draw the squares that are new this frame
+  pros::screen::set_pen(is_late ? pros::c::COLOR_RED : 0x00FF6EC7);  // EZ Pink
+  for (; loading_squares_filled < target; loading_squares_filled++) {
+    int x = order[loading_squares_filled] % LOADING_COLUMNS * LOADING_SQUARE_SIZE;
+    int y = order[loading_squares_filled] / LOADING_COLUMNS * LOADING_SQUARE_SIZE;
+    pros::screen::fill_rect(x, y, x + LOADING_SQUARE_SIZE - 1, y + LOADING_SQUARE_SIZE - 1);
   }
 }
 
 bool Drive::drive_imu_calibrate(bool run_loading_animation) {
-  loading_bar_last_x = 50;
+  loading_squares_filled = 0;
   imu_calibration_complete = false;
   imu_calibrate_took_too_long = false;
   bool one_calibrated = false;
