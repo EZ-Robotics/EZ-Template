@@ -12,6 +12,13 @@ file, You can obtain one at http://mozilla.org/MPL/2.0/.
 pros::Controller master(pros::E_CONTROLLER_MASTER);
 
 namespace ez {
+namespace internal {
+// Does nothing but take up space, don't delete it. PROS's LVGL freezes on a black screen at boot unless its display
+// buffers start at a multiple of 4, and they land right after this library's one byte globals. This makes those add up
+// to a multiple of 4. It can't be static, or the linker drops it. tools/check-display-buffers.sh says when the size has
+// to change. See purduesigbots/liblvgl#53.
+char display_buffer_padding[2];
+}  // namespace internal
 
 void ez_template_print() {
   std::cout << R"(

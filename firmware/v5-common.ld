@@ -198,6 +198,10 @@ SECTIONS
 
 .bss (NOLOAD) : {
    __bss_start = .;
+   /* LVGL freezes at boot unless its display buffers are 4 byte aligned, and
+      liblvgl doesn't align them. See purduesigbots/liblvgl#53. */
+   . = ALIGN(4);
+   *(.bss.display_buffer_*)
    *(.bss)
    *(.bss.*)
    *(.gnu.linkonce.b.*)
